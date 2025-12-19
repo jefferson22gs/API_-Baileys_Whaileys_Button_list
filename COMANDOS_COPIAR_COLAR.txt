@@ -1,0 +1,133 @@
+# ═══════════════════════════════════════════════════════════
+# 🚀 COMANDOS PARA COPIAR E COLAR NO DEBIAN
+# ═══════════════════════════════════════════════════════════
+
+# ────────────────────────────────────────────────────────────
+# 1. CONECTAR AO SERVIDOR
+# ────────────────────────────────────────────────────────────
+ssh usuario@seu-servidor-debian
+
+
+# ────────────────────────────────────────────────────────────
+# 2. IR PARA O DIRETÓRIO DO PROJETO
+# ────────────────────────────────────────────────────────────
+cd ~/baileys_whaileys_button_list
+
+
+# ────────────────────────────────────────────────────────────
+# 3. DAR PERMISSÃO AOS SCRIPTS
+# ────────────────────────────────────────────────────────────
+chmod +x deploy.sh DEPLOY_DEBIAN_AGORA.sh
+
+
+# ────────────────────────────────────────────────────────────
+# 4. EXECUTAR DEPLOY (ESCOLHA UMA OPÇÃO)
+# ────────────────────────────────────────────────────────────
+
+# Opção A: Script automático completo (RECOMENDADO)
+bash DEPLOY_DEBIAN_AGORA.sh
+
+# OU Opção B: Script original
+./deploy.sh
+
+
+# ────────────────────────────────────────────────────────────
+# 5. VER LOGS E QR CODE
+# ────────────────────────────────────────────────────────────
+
+# Ver logs em tempo real
+docker-compose logs -f
+
+# Ver apenas QR Code
+docker-compose logs -f | grep -A 30 "QR CODE"
+
+# Ver últimas 50 linhas
+docker-compose logs --tail=50
+
+
+# ────────────────────────────────────────────────────────────
+# 6. VERIFICAR STATUS
+# ────────────────────────────────────────────────────────────
+
+# Ver se conectou
+docker-compose logs | grep "BOT CONECTADO"
+
+# Ver status do container
+docker-compose ps
+
+
+# ────────────────────────────────────────────────────────────
+# 7. COMANDOS DE MANUTENÇÃO
+# ────────────────────────────────────────────────────────────
+
+# Reiniciar bot
+docker-compose restart
+
+# Parar bot
+docker-compose down
+
+# Iniciar bot
+docker-compose up -d
+
+# Ver logs
+docker-compose logs -f
+
+# Entrar no container
+docker-compose exec whatsapp-bot bash
+
+
+# ────────────────────────────────────────────────────────────
+# 8. TROUBLESHOOTING
+# ────────────────────────────────────────────────────────────
+
+# Se bot não conecta (conflito)
+docker-compose down
+rm -rf auth/*
+docker-compose up -d
+docker-compose logs -f
+
+# Ver erros
+docker-compose logs | grep -i error
+
+# Reconstruir imagem
+docker-compose build --no-cache
+docker-compose up -d
+
+
+# ────────────────────────────────────────────────────────────
+# 9. INSTALAR DOCKER (SE NECESSÁRIO)
+# ────────────────────────────────────────────────────────────
+
+# Instalar Docker
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+
+# Instalar Docker Compose
+sudo apt update
+sudo apt install docker-compose -y
+
+# Fazer logout e login novamente para aplicar permissões
+
+
+# ────────────────────────────────────────────────────────────
+# 10. BACKUP
+# ────────────────────────────────────────────────────────────
+
+# Criar backup
+tar -czf backup-$(date +%Y%m%d).tar.gz auth/ config/ chat_history/ data/
+
+# Restaurar backup
+tar -xzf backup-20231122.tar.gz
+
+
+# ═══════════════════════════════════════════════════════════
+# 🎉 PRONTO! BOT RODANDO EM PRODUÇÃO!
+# ═══════════════════════════════════════════════════════════
+
+# Para ver logs:
+docker-compose logs -f
+
+# Para testar, envie mensagem no WhatsApp:
+# "oi"
+# "quero agendar reunião amanhã 14h"
+# "!agenda"

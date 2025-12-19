@@ -1,0 +1,7 @@
+{
+  "_comment": "Adicione legendas personalizadas para suas fotos/vídeos aqui",
+  "_example": {
+    "foto1.jpg": "🚀 Novidade na Código-Base!",
+    "video1.mp4": "💻 Veja como funciona nossa solução"
+  }
+}

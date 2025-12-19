@@ -1,0 +1,14 @@
+node_modules/
+dist/
+auth/
+*.log
+.env
+.DS_Store
+*.pem
+package-lock.json
+chat_history/
+data/
+config/google-token.json
+config/google-credentials.json
+client_secret_*.json
+config/google-calendar.json

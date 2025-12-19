@@ -1,0 +1,14 @@
+node_modules
+dist
+auth
+chat_history
+data
+*.log
+.env
+.DS_Store
+*.pem
+package-lock.json
+.git
+.gitignore
+README.md
+.kiro

@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "calendarId": "primary",
+  "client_id": "SEU_CLIENT_ID_AQUI.apps.googleusercontent.com",
+  "client_secret": "SEU_CLIENT_SECRET_AQUI",
+  "refresh_token": "SEU_REFRESH_TOKEN_AQUI",
+  "access_token": "SEU_ACCESS_TOKEN_AQUI"
+}
